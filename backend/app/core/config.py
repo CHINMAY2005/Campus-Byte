@@ -23,9 +23,13 @@ class Settings(BaseSettings):
     JWT_EXPIRE_MINUTES: int = 60
     JWT_REFRESH_EXPIRE_DAYS: int = 7
 
-    CORS_ORIGINS: str = (
-        "http://localhost:3000,http://127.0.0.1:3000,"
-        "http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080"
+    # Supports both CORS_ORIGINS (plural) and CORS_ORIGIN (singular)
+    CORS_ORIGINS: str = Field(
+        default=(
+            "http://localhost:3000,http://127.0.0.1:3000,"
+            "http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080"
+        ),
+        validation_alias=AliasChoices("CORS_ORIGINS", "CORS_ORIGIN"),
     )
 
     RATE_LIMIT_REQUESTS: int = 5

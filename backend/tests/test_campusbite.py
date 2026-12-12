@@ -848,3 +848,20 @@ def test_ai_prompt_types_last_five_summary_hourly_rate_limit_and_placed_address_
     assert blocked.status_code == 429
     assert "10 requests per hour" in blocked.json()["message"]
 
+
+def test_deployment_entrypoint_and_cors_origin_aliases():
+    from app.core.config import Settings
+    from main import app as root_app
+
+    assert root_app.title == "CampusBite API"
+
+    single_origin = Settings(CORS_ORIGIN="https://campusbite-web.vercel.app/")
+    assert single_origin.get_cors_origins() == ["https://campusbite-web.vercel.app"]
+
+    multi_origins = Settings(CORS_ORIGINS="https://a.vercel.app/, http://localhost:3000")
+    assert multi_origins.get_cors_origins() == [
+        "https://a.vercel.app",
+        "http://localhost:3000",
+    ]
+
+
