@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBite — Campus Food Ordering & Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header class="topbar" id="topbar"></header>
+    <main class="main-container" id="main-content"></main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>CampusBite Capstone &middot; FastAPI + SQLAlchemy + Supabase + Vanilla JS</span>
+        <div class="footer-actions">
+          <button type="button" class="btn-link" id="open-logs-btn">Client Logs</button>
+          <span class="api-status-dot" id="api-status-indicator" title="API status">Checking API...</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <aside class="drawer hidden" id="cart-drawer" aria-label="Order Cart"></aside>
+  <div class="backdrop hidden" id="drawer-backdrop"></div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

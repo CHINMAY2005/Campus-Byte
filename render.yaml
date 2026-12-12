@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: campusbite-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-2.5-flash"
+      - key: AI_REQUEST_PER_HOUR
+        value: "10"
+      - key: RATE_LIMIT_REQUESTS
+        value: "5"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "1"
+      - key: ORDER_STALE_THRESHOLD_MINUTES
+        value: "60"
+      - key: REMINDER_POLL_INTERVAL_SECONDS
+        value: "60"
+      - key: SEED_DEMO_DATA
+        value: "true"
