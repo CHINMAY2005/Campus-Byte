@@ -225,26 +225,9 @@ Seeded automatically when `SEED_DEMO_DATA=true`. Password for every demo user: *
 | Delivery Partner | `driver1@campusbite.edu` | **Rohan Verma** |
 | Admin | `admin@campusbite.edu` | Platform management (`/users`, restaurants, full dashboard visibility) |
 
----
-
-## 5-Minute Demo Walkthrough & Review Materials
-
-- **Step-by-step live demo script + fallback plan**: See [docs/DEMO_GUIDE.md](./docs/DEMO_GUIDE.md).
-- **Pre-review & post-deployment submission checklist**: See [docs/SUBMISSION_CHECKLIST.md](./docs/SUBMISSION_CHECKLIST.md).
-- **Detailed Auth, RBAC, State Machine & Error Reference**: See [docs/API_REFERENCE.md](./docs/API_REFERENCE.md).
 
 ---
 
-## Post-Deployment Testing
-
-- [ ] **Health & Docs**: Verify `GET /`, `GET /health` (`200 OK`), and `/docs` load cleanly on Render.
-- [ ] **CORS**: Confirm Vercel loads **API Connected** in the footer without DevTools CORS errors.
-- [ ] **Auth & RBAC**: Register a customer, verify owner/admin routes return `403` to customers.
-- [ ] **End-to-End Order Flow**: Browse menu -> place order -> dummy `upi` payment -> owner advances `accepted -> preparing -> ready -> assigned` -> partner advances `out_for_delivery -> delivered`.
-- [ ] **Reviews, Refunds & Bell**: Test post-delivery rating (`POST /review`), return request approval/rejection, and stale-order reminder bell.
-- [ ] **AI Insights**: Run Summary (`prompt_type="summary"`) and Insights (`prompt_type="insights"`) as `customer@campusbite.edu`.
-
----
 
 ## Known Limitations & Future Roadmap
 
