@@ -242,6 +242,16 @@ Seeded automatically when `SEED_DEMO_DATA=true`. Password for every demo user: *
 - WebSocket or Server-Sent Events (SSE) for instant live order-status updates in customer/kitchen views
 - Real Razorpay/Stripe test-mode webhook integration alongside automated driver dispatch scoring
 
+
+---
+
+
+## Demo script
+
+[![Watch the demo](https://img.youtube.com/vi/AXVZXChm64s/hqdefault.jpg)](https://www.youtube.com/watch?v=AXVZXChm64s)
+
+
+
 ---
 
 ## Project Folder Structure
